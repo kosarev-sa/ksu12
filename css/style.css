@@ -562,3 +562,21 @@ body.flip .hero-sticker { animation-play-state: paused; }
   .game-cover img { margin-right: -10px; }
   .ent { width: 54px; height: 54px; }
 }
+
+/* ─────────── Likee ─────────── */
+.likee-label {
+  font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase;
+  color: #9f86c9; margin: 0 0 14px;
+}
+.likee-btn {
+  display: inline-block; margin-bottom: 46px;
+  font-family: 'Yeseva One', serif; font-size: clamp(17px, 2.6vw, 24px);
+  color: #fff; text-decoration: none;
+  background: linear-gradient(135deg, #ff2e63, #ff5fa8);
+  border: 2px solid rgba(255, 255, 255, .35); border-radius: 14px;
+  padding: 15px 32px;
+  box-shadow: 0 7px 0 #b81547, 0 16px 34px rgba(255, 46, 99, .4);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.likee-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 0 #b81547, 0 20px 40px rgba(255, 46, 99, .5); }
+.likee-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b81547; }
