@@ -580,3 +580,32 @@ body.flip .hero-sticker { animation-play-state: paused; }
 }
 .likee-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 0 #b81547, 0 20px 40px rgba(255, 46, 99, .5); }
 .likee-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b81547; }
+
+/* ─────────── Пасхалки: буквы имени и hero-стена ─────────── */
+h1.neon { perspective: 900px; }
+.ltr {
+  display: inline-block; position: relative; cursor: pointer;
+  transform-style: preserve-3d;
+}
+.ltr b {
+  display: block; font-weight: inherit;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: transform .7s cubic-bezier(.55, -.2, .3, 1.15);
+}
+.ltr .b {
+  position: absolute; inset: 0; transform: rotateY(180deg);
+  color: #ffd166;
+  text-shadow: 0 0 18px rgba(255, 209, 102, .8), 0 0 46px rgba(255, 160, 20, .5);
+}
+.ltr.on .f { transform: rotateY(180deg); }
+.ltr.on .b { transform: rotateY(360deg); }
+.hero-wall { margin: 30px auto 6px; max-width: 640px; }
+.hero-wall span { width: 27px; height: 33px; font-size: 12.5px; margin-top: 12px; }
+.hero-wall span::before { width: 8px; height: 8px; top: -10px; }
+.hero-likee { margin-bottom: 14px; padding: 12px 26px; font-size: clamp(15px, 2.2vw, 20px); }
+.ud-photos { display: flex; gap: 34px; justify-content: center; flex-wrap: wrap; margin: 0 0 44px; }
+.ud-photos .polaroid { max-width: 250px; }
+body.flip .ud-mirror { transform: scaleX(-1) rotate(180deg); }
+
+/* Фикс: author display:flex перебивает атрибут hidden */
+.game-over[hidden] { display: none; }

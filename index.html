@@ -12,6 +12,15 @@
 <body>
 
 <div class="garland" id="garland" aria-hidden="true"></div>
+<div hidden aria-hidden="true">
+  <img id="asDemo" src="stickers/demo-blocky.png" alt="">
+  <img id="asPiggy" src="stickers/piggy-blocky.png" alt="">
+  <img id="asCatB" src="stickers/cat-blocky.png" alt="">
+  <img id="asNum" src="stickers/number.png" alt="">
+  <img id="asDemo2" src="stickers/demogorgon.png" alt="">
+  <img id="asCat2" src="stickers/cat.png" alt="">
+  <img id="asHeart" src="stickers/heart.png" alt="">
+</div>
 
 <!-- ══════════════ HERO ══════════════ -->
 <header class="hero" id="top">
@@ -22,7 +31,9 @@
   <img class="hero-sticker st-heart" src="stickers/heart.png" alt="стикер сердечко">
   <div class="hero-inner">
     <p class="hero-top">Хоукингский отдел праздников представляет</p>
-    <h1 class="neon">КСЮША</h1>
+    <h1 class="neon" aria-label="КСЮША">
+      <span class="ltr" aria-hidden="true"><b class="f">К</b><b class="b">K</b></span><span class="ltr" aria-hidden="true"><b class="f">С</b><b class="b">S</b></span><span class="ltr" aria-hidden="true"><b class="f">Ю</b><b class="b">U</b></span><span class="ltr" aria-hidden="true"><b class="f">Ш</b><b class="b">1</b></span><span class="ltr" aria-hidden="true"><b class="f">А</b><b class="b">2</b></span>
+    </h1>
     <p class="hero-sub">12 лет&nbsp;•&nbsp;11 декабря&nbsp;•&nbsp;официально самый странный<br>(в&nbsp;самом лучшем смысле) праздник города</p>
     <div class="hero-badges">
       <span class="badge">Сезон: 12</span>
@@ -33,6 +44,8 @@
       <span id="cd-label">До премьеры 12-го сезона осталось</span>
       <b id="cd-value"></b>
     </div>
+    <div class="wall hero-wall" data-alphabet aria-hidden="true"></div>
+    <a class="likee-btn hero-likee" href="https://l.likee.video/p/SN5SeG" target="_blank" rel="noopener">♥ Подписаться на Likee</a>
     <a class="scroll-hint" href="#letter">переверни мир ↓</a>
   </div>
 </header>
@@ -46,26 +59,24 @@
     <article class="paper reveal">
       <i class="tape tape-l" aria-hidden="true"></i><i class="tape tape-r" aria-hidden="true"></i>
       <p class="paper-hi">Привет, Ксю!</p>
-      <p>Это письмо написано 1 декабря 2026 года — а читаешь его ты, когда-нибудь потом. Может, в 16, может, в 20, а может, в тот день, когда твоей собственной дочке исполнится 12. Спойлер: ты была самой лучшей. Остальные версии тебя тоже хороши, но именно эта — канон.</p>
+      <p>Это письмо написано 1 декабря 2026 года — а читаешь его ты, когда-нибудь потом. Может, в 16, может, в 20, а может, в тот день, когда твоей собственной дочке исполнится 12. Спойлер: ты была самой лучшей. Остальные версии тебя тоже хороши, но именно эта — ваще супер :)</p>
       <p>Сейчас, в момент написания, ты:</p>
       <ul>
-        <li>танцуешь так, что судьи делают вид, что не плачут (мы видели. Мы тоже не плакали. Почти);</li>
-        <li>дружишь с ящерицами, обезьянками и морской свинкой Пельменем — он очень деловой;</li>
-        <li>рисуешь Пельменю домик с флажками — он мечтает жить именно так;</li>
-        <li>носишь эскадрон Лабубу с достоинством, положенным королевам. Кстати, Клеопатра уже занята: номер 53, помнишь?</li>
+        <li>Танцуешь так, что судьи делают вид, что не плачут (мы видели. Мы тоже не плакали. Почти);</li>
+        <li>Дружишь с ящерицами, обезьянками и Пельменем, и рисуешь ему домик с флажками — он мечтает жить именно так;</li>
+        <li>Носишься с охапкой Лабубу и прочих Йокими с достоинством, положенным королевам. Кстати, Клеопатра уже занята: номер 53, помнишь?</li>
       </ul>
       <p>Знаешь, что мы поняли за эти 12 лет? Ты — не «почти подросток». Ты — целая вселенная. И мы в этой вселенной — твои самые преданные жители.</p>
-      <p>Пара правил на будущее — от людей, которые любят тебя бесконечно, а поэтому иногда кричат:</p>
-      <ol>
-        <li>Делай уроки. Мама кричит «Делай уроки!» громче, чем папа кричит «Го-о-ол!», когда смотрит футбол. Не потому, что уроки важнее футбола. А потому, что ты важнее всего на свете, а о самом важном тихо у нас не получается.</li>
+      <p>Пара правил на будущее — от людей, которые любят тебя больше, чем что- или кого-либо, а поэтому иногда кричат:</p>
+      <ul>
+        <li>Делай уроки. Мама кричит «Делай уроки!» громче, чем папа кричит «Го-о-ол!», когда смотрит футбол. Не потому, что уроки важнее футбола. А потому, что ты важнее всего на свете, а о самом важном тихо у нас не получается. Кстати, Боня, спящая на учебнике литературы, — не учитель. Двойки она не ставит, зато и вопросов на каникулах не задаёт.</li>
         <li>Комнату всё-таки убирай. Не ради порядка — ради мамы, которая читает это письмо через плечо и сейчас одобрительно кивнула.</li>
-        <li>Боня, спящая на учебнике литературы, — не учитель. Двойки она не ставит, зато и вопросов на каникулах не задаёт.</li>
-        <li>Свинка не умеет говорить «спасибо», но у неё есть взгляд «я всё оценила». Перенимай. Пригодится на контрольных.</li>
-        <li>Если мир однажды перевернётся — не паникуй: мы перевернёмся вместе с ним и удержим тебя за руку. Это семейное. Проверено Хоппером.</li>
-      </ol>
-      <p>Мы не знаем, сколько тебе сейчас — 16, 20, 25. Но точно знаем: где-то внутри ты навсегда та девчонка, которая подмигнула крокодилу, засмеялась обезьянке и принесла домой полную корзину грибов на закате. Полюби и её, пожалуйста. Она очень старалась, чтобы выросла ты.</p>
-      <p class="paper-sign">С любовью,<br>твоя семья<br><span>(официальное название: «Отдел любви, громких криков и «Го-о-ола!»)</span></p>
-      <p class="paper-ps">P.S. Если ты читаешь это в свой день рождения — обними маму и папу. Прямо сейчас. Мы где-то рядом и наверняка кричим «С днём рождения!» громче всех на этой улице.</p>
+        <li>Пельмень не умеет говорить «спасибо», но у него есть взгляд «я всё оценил». Перенимай. Пригодится на контрольных.</li>
+      </ul>
+      <p>Если мир однажды перевернётся — не паникуй: мы перевернёмся вместе с ним и удержим тебя за руку.</p>
+      <p>Мы не знаем, сколько тебе сейчас — 18, 20, 25. Но точно знаем: где-то внутри ты навсегда та девчонка, которая подмигнула крокодилу, засмеялась обезьянке и принесла домой полную корзину грибов на закате (ну и что, что не было именно так). Полюби и ты её, пожалуйста. Она очень старалась, чтобы выросла ты.</p>
+      <p class="paper-sign">С любовью,<br>твоя семья<br><span>(официальное название: «Отдел любящих предков и громких криков»)</span></p>
+      <p class="paper-ps">P.S. Если ты читаешь это в свой день рождения — обними маму и папу. Прямо сейчас. Мы где-то рядом и наверняка кричим «С днём рождения!» громче всех.</p>
     </article>
   </div>
 </section>
@@ -74,7 +85,7 @@
 <section class="section dark dossier-sec" id="dossier">
   <div class="wrap">
     <h2 class="sec-title glow-red">Досье № 012: секретные факты</h2>
-    <p class="sec-note">Уровень доступа: «семья». Секретность взломана одной очень любящей бабушкой.</p>
+    <p class="sec-note">Уровень доступа: «семья». Секретность взломана одной шустрой морской свинкой.</p>
     <div class="cards">
       <div class="card reveal">
         <span class="stamp">СЕКРЕТНО</span>
@@ -91,14 +102,14 @@
       <div class="card reveal">
         <span class="stamp">СЕКРЕТНО</span>
         <img src="stickers/labubu.png" alt="лабубу">
-        <h3>Эскадрон Лабубу</h3>
+        <h3>Эскадрон Лабубу и им подобных</h3>
         <p>Каждая фигурка знает о тебе больше, чем папин пароль от Wi-Fi. Готовят милый заговор. Милота — их главное оружие.</p>
       </div>
       <div class="card reveal">
         <span class="stamp">СЕКРЕТНО</span>
         <img src="stickers/cat.png" alt="котик">
         <h3>Аватары</h3>
-        <p>Клеопатра (№ 53), Оди из Хоукинса, собачка из аквагрима и буквально кот (см. маску). Все одобрены семейным советом.</p>
+        <p>Клеопатра (№ 53), Оди из Хоукинса, «хоррор» из аквагрима и буквально кот (см. маску). Все одобрены семейным советом.</p>
       </div>
       <div class="card reveal">
         <span class="stamp">СЕКРЕТНО</span>
@@ -142,7 +153,7 @@
         <figure class="polaroid" style="--rot:1.7deg"><button class="ph-btn" data-full="media/photos/IMG_20250828_165820.jpg"><img src="media/photos/IMG_20250828_165820.jpg" alt="Ящерица на руках" loading="lazy" decoding="async"></button><figcaption>Ящерица согласилась на ручки. Договор: без резких движений, с уважением</figcaption></figure>
         <figure class="polaroid" style="--rot:-1.5deg"><button class="ph-btn" data-full="media/photos/IMG_20250828_165827.jpg"><img src="media/photos/IMG_20250828_165827.jpg" alt="Портрет с ящерицей в лесу" loading="lazy" decoding="async"></button><figcaption>Портрет с ящерицей: лес, тишина, полное взаимопонимание</figcaption></figure>
         <figure class="polaroid" style="--rot:2deg"><button class="ph-btn" data-full="media/photos/Screenshot_2025-08-28-23-09-57-290_com.miui.gallery.jpg"><img src="media/photos/Screenshot_2025-08-28-23-09-57-290_com.miui.gallery.jpg" alt="Силуэт с корзиной грибов у озера" loading="lazy" decoding="async"></button><figcaption>Грибной детектив: корзина полная, закат красивый. Дело закрыто</figcaption></figure>
-        <figure class="polaroid" style="--rot:-2.1deg"><button class="ph-btn" data-full="media/photos/IMG_20250908_153036.jpg"><img src="media/photos/IMG_20250908_153036.jpg" alt="Аквагрим собачка" loading="lazy" decoding="async"></button><figcaption>Аквагрим «собачка». Кот дома всё одобрил — он щедрый</figcaption></figure>
+        <figure class="polaroid" style="--rot:-2.1deg"><button class="ph-btn" data-full="media/photos/IMG_20250908_153036.jpg"><img src="media/photos/IMG_20250908_153036.jpg" alt="Аквагрим собачка" loading="lazy" decoding="async"></button><figcaption>Аквагрим «собачка». Кот дома всё одобрил. Шутка. Кота нет дома. И аквагрим — не «собачка»</figcaption></figure>
       </div>
     </div>
 
@@ -166,25 +177,25 @@
       <div class="tst-frame reveal">
         <figure class="polaroid big" style="--rot:-1.2deg"><button class="ph-btn" data-full="media/photos/IMG_20251214_170530_785.jpg"><img src="media/photos/IMG_20251214_170530_785.jpg" alt="Косплей Оди и Хоппера" loading="lazy" decoding="async"></button><figcaption>Оди и Хоппер. Телекинез — это семейное</figcaption></figure>
       </div>
-      <p class="season-caption reveal">В декабре 2025 года в семье сняли сериал «Слишком странные вещи-6. Эпизод 1». Рейтинг: все. Бюджет: бесконечная любовь и одна жёлтая рубашка.</p>
+      <p class="season-caption reveal">В декабре 2025 года в семье сняли сериал «Слишком странные дела-6. Эпизод 1». Рейтинг: max. Бюджет: примерно 0 ₽ и одна жёлтая рубашка.</p>
     </div>
 
     <div class="season">
       <div class="season-head reveal"><span class="season-tag">Сезон 5</span><h3>Сцена и дача</h3><span class="season-date">весна–лето 2026</span></div>
       <div class="ph-grid">
         <figure class="polaroid" style="--rot:1.8deg"><button class="ph-btn" data-full="media/photos/IMG_20260531_151715.jpg"><img src="media/photos/IMG_20260531_151715.jpg" alt="Танцевальный номер на сцене" loading="lazy" decoding="async"></button><figcaption>Сцена: руки к небу, зал в восторге, ритм — идеальный</figcaption></figure>
-        <figure class="polaroid" style="--rot:-1.7deg"><button class="ph-btn" data-full="media/photos/IMG_20260802_125227.jpg"><img src="media/photos/IMG_20260802_125227.jpg" alt="Рыжий кот пьёт из бассейна" loading="lazy" decoding="async"></button><figcaption>Боня проверила качество бассейна лично. Дегустация: 5+</figcaption></figure>
-        <figure class="polaroid" style="--rot:1.4deg"><button class="ph-btn" data-full="media/photos/IMG_20260802_125627.jpg"><img src="media/photos/IMG_20260802_125627.jpg" alt="В бассейне-черепахе на даче" loading="lazy" decoding="async"></button><figcaption>Бассейн-черепаха официально оккупирован. Боня завидует молча</figcaption></figure>
-        <figure class="polaroid" style="--rot:-2.1deg"><button class="ph-btn" data-full="media/photos/IMG_20260819_103030.jpg"><img src="media/photos/IMG_20260819_103030.jpg" alt="Дача, розовый домик, коробка" loading="lazy" decoding="async"></button><figcaption>Переезд в розовый домик. В коробке — весь смысл (наверное)</figcaption></figure>
+        <figure class="polaroid" style="--rot:-1.7deg"><button class="ph-btn" data-full="media/photos/IMG_20260802_125227.jpg"><img src="media/photos/IMG_20260802_125227.jpg" alt="Кошка пьёт из бассейна" loading="lazy" decoding="async"></button><figcaption>Качество бассейна проверено лично. Дегустация: 5+</figcaption></figure>
+        <figure class="polaroid" style="--rot:1.4deg"><button class="ph-btn" data-full="media/photos/IMG_20260802_125627.jpg"><img src="media/photos/IMG_20260802_125627.jpg" alt="В бассейне-черепахе на даче" loading="lazy" decoding="async"></button><figcaption>Бассейн-черепаха (он же песочница) официально оккупирован. Кошки завидуют молча</figcaption></figure>
+        <figure class="polaroid" style="--rot:-2.1deg"><button class="ph-btn" data-full="media/photos/IMG_20260819_103030.jpg"><img src="media/photos/IMG_20260819_103030.jpg" alt="Дача, розовый домик, коробка" loading="lazy" decoding="async"></button><figcaption>Сюрприз для мамы на лужайке</figcaption></figure>
       </div>
     </div>
 
     <div class="season dark">
-      <div class="season-head reveal"><span class="season-tag">Сезон 6</span><h3>Коты, Лабубу и ночи</h3><span class="season-date">осень 2026</span></div>
+      <div class="season-head reveal"><span class="season-tag">Сезон 6</span><h3>Коты, Йокими и всё наизнанку</h3><span class="season-date">осень 2026</span></div>
       <div class="ph-grid">
         <figure class="polaroid" style="--rot:-1.8deg"><button class="ph-btn" data-full="media/photos/IMG_20260828_132228.jpg"><img src="media/photos/IMG_20260828_132228.jpg" alt="Перевёрнутое селфи в лесу" loading="lazy" decoding="async"></button><figcaption>Фото не перевёрнуто — это Изнанка. Лес вниз головой идёт по расписанию</figcaption></figure>
         <figure class="polaroid" style="--rot:1.6deg"><button class="ph-btn" data-full="media/photos/IMG_20260912_000440.jpg"><img src="media/photos/IMG_20260912_000440.jpg" alt="Маска кота на лице" loading="lazy" decoding="async"></button><figcaption>Новый аватар: кот. Кот в шоке — теперь их две</figcaption></figure>
-        <figure class="polaroid" style="--rot:-1.3deg"><button class="ph-btn" data-full="media/photos/IMG_20261012_204107.jpg"><img src="media/photos/IMG_20261012_204107.jpg" alt="Лабубу-брелоки на рюкзаке" loading="lazy" decoding="async"></button><figcaption>Эскадрон Лабубу на боевом дежурстве. Рюкзак — их штаб</figcaption></figure>
+        <figure class="polaroid" style="--rot:-1.3deg"><button class="ph-btn" data-full="media/photos/IMG_20261012_204107.jpg"><img src="media/photos/IMG_20261012_204107.jpg" alt="Лабубу-брелоки на рюкзаке" loading="lazy" decoding="async"></button><figcaption>Эскадрон Йокими на боевом дежурстве. Рюкзак — их штаб</figcaption></figure>
         <figure class="polaroid" style="--rot:1.9deg"><button class="ph-btn" data-full="media/photos/IMG_20261028_180840.jpg"><img src="media/photos/IMG_20261028_180840.jpg" alt="Ночной город и река" loading="lazy" decoding="async"></button><figcaption>Ночной город, луна и шапка-кошка. Кошки повсюду — это стиль</figcaption></figure>
         <figure class="polaroid" style="--rot:-2deg"><button class="ph-btn" data-full="media/photos/IMG_20261028_180849.jpg"><img src="media/photos/IMG_20261028_180849.jpg" alt="Мама фотографирует у реки" loading="lazy" decoding="async"></button><figcaption>Мама-фотограф в розовом: за идеальным кадром — в любую погоду</figcaption></figure>
         <figure class="polaroid" style="--rot:1.5deg"><button class="ph-btn" data-full="media/photos/IMG_20261029_212531.jpg"><img src="media/photos/IMG_20261029_212531.jpg" alt="Кот спит вверх тормашками" loading="lazy" decoding="async"></button><figcaption>Боня осваивает Изнанку: вверх тормашками ей нравится больше</figcaption></figure>
@@ -220,8 +231,12 @@
     <h2 class="sec-title glow-red">Изнанка</h2>
     <p class="ud-mirror" aria-hidden="true">ИЗНАНКА</p>
     <p class="ud-text reveal">В Изнанке всё наоборот: Боня спит вверх лапами, лес растёт вниз головой, а уроки… нет, уроки всё равно надо делать. Но если наш мир однажды перевернётся — помни: мы перевернёмся вместе с ним и удержим тебя за руку.</p>
+    <div class="ud-photos">
+      <figure class="polaroid" style="--rot:-2deg"><button class="ph-btn" data-full="media/photos/IMG_20260828_132228.jpg"><img src="media/photos/IMG_20260828_132228.jpg" alt="Лес в Изнанке" loading="lazy" decoding="async"></button><figcaption>Местная норма: никто не удивлён</figcaption></figure>
+      <figure class="polaroid" style="--rot:2.5deg"><button class="ph-btn" data-full="media/photos/IMG_20261029_212531.jpg"><img src="media/photos/IMG_20261029_212531.jpg" alt="Боня в Изнанке" loading="lazy" decoding="async"></button><figcaption>Боня адаптировалась первой</figcaption></figure>
+    </div>
     <button class="flip-btn reveal" id="flipBtn" type="button">
-      <img src="stickers/demogorgon.png" alt="">Перевернуть мир
+      <img src="stickers/demogorgon.png" alt=""><span class="flip-label">Перевернуть мир</span>
     </button>
     <p class="ud-hint">действие безопасно: миры возвращаются сами</p>
   </div>
@@ -231,7 +246,7 @@
 <section class="section wishes-sec" id="wishes">
   <div class="wrap">
     <h2 class="sec-title dark-text">Пожелания на 12-й сезон</h2>
-    <p class="sec-note">Составлено семейным советом. Версия утверждена единогласно, против никто не выдержал.</p>
+    <p class="sec-note">Составлено семейным советом. Версия утверждена единогласно, никто не возражал.</p>
     <div class="chips reveal">
       <span class="chip c1">Море морковки для свинки</span>
       <span class="chip c2">Танцевальные победы</span>
@@ -291,7 +306,7 @@
     <div class="game-card quiz-card reveal">
       <span class="plat-badge lilac">ЛАБОРАТОРИЯ-ВИКТОРИНА</span>
       <h3 class="quiz-title">Кто ты из Хоукинса?</h3>
-      <p class="game-meta">5 вопросов • честный результат • коты не влияют</p>
+      <p class="game-meta">5 вопросов • честный результат • истязатель разума отдыхает</p>
       <div id="quizBox"></div>
     </div>
   </div>
@@ -303,7 +318,7 @@
   <div class="spores" data-spores="18" aria-hidden="true"></div>
   <p class="likee-label">Хочешь больше Ксюши?</p>
   <a class="likee-btn" href="https://l.likee.video/p/SN5SeG" target="_blank" rel="noopener">♥ Подписаться на Likee</a>
-  <div class="wall" aria-hidden="true" id="alphabet"></div>
+  <div class="wall" aria-hidden="true" id="alphabet" data-alphabet></div>
   <p class="finale-title neon small">С ДНЁМ РОЖДЕНИЯ, КСЮША!</p>
   <p class="finale-sub">Пусть каждый твой год будет серией, которую хочется пересматривать.</p>
   <img class="finale-heart" src="stickers/heart.png" alt="сердечко">

@@ -1,6 +1,18 @@
 (function () {
   'use strict';
 
+  /* ── Ссылки на стикеры (в превью пути заменены на data:URI) ── */
+  var AS = {};
+  ['asDemo', 'asPiggy', 'asCatB', 'asNum', 'asDemo2', 'asCat2', 'asHeart'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) AS[id] = el.src;
+  });
+
+  /* ── Пасхалка: буквы имени КСЮША → KSU12 ── */
+  document.querySelectorAll('.ltr').forEach(function (l) {
+    l.addEventListener('click', function () { l.classList.toggle('on'); });
+  });
+
   /* ── Гирлянда ── */
   var garland = document.getElementById('garland');
   if (garland) {
@@ -33,9 +45,8 @@
     }
   });
 
-  /* ── Стена алфавита в подвале ── */
-  var wall = document.getElementById('alphabet');
-  if (wall) {
+  /* ── Стены алфавита (шапка + подвал) ── */
+  document.querySelectorAll('[data-alphabet]').forEach(function (wall) {
     var letters = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ'.split('');
     var lit = { 'К': 1, 'С': 1, 'Ю': 1 };
     letters.forEach(function (ch) {
@@ -44,7 +55,7 @@
       if (lit[ch]) sp.className = 'lit';
       wall.appendChild(sp);
     });
-  }
+  });
 
   /* ── Появление при скролле ── */
   if ('IntersectionObserver' in window) {
@@ -67,9 +78,6 @@
     cd.hidden = false;
     var cdLabel = document.getElementById('cd-label');
     var cdValue = document.getElementById('cd-value');
-    var now = new Date();
-    var target = new Date(2026, 11, 11);
-    var next = new Date(2026, 11, 12);
     var DAY = 86400000;
     var plural = function (n, forms) {
       var n10 = n % 10, n100 = n % 100;
@@ -77,16 +85,23 @@
       if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
       return forms[2];
     };
-    if (now >= target && now < next) {
-      cdLabel.textContent = 'Премьера состоялась:';
-      cdValue.textContent = 'С ДНЁМ РОЖДЕНИЯ, КСЮША!';
-    } else if (now < target) {
-      var days = Math.ceil((target - now) / DAY);
-      cdValue.textContent = days + ' ' + plural(days, ['день', 'дня', 'дней']);
-    } else {
-      cdLabel.textContent = 'Ксюше уже 12 —';
-      cdValue.textContent = '12-й сезон идёт';
-    }
+    var updateCountdown = function () {
+      var now = new Date();
+      var target = new Date(2026, 11, 11);
+      var next = new Date(2026, 11, 12);
+      if (now >= target && now < next) {
+        cdLabel.textContent = 'Премьера состоялась:';
+        cdValue.textContent = 'С ДНЁМ РОЖДЕНИЯ, КСЮША!';
+      } else if (now < target) {
+        var days = Math.ceil((target - now) / DAY);
+        cdValue.textContent = days + ' ' + plural(days, ['день', 'дня', 'дней']);
+      } else {
+        cdLabel.textContent = 'Ксюше уже 12 —';
+        cdValue.textContent = '12-й сезон идёт';
+      }
+    };
+    updateCountdown();
+    setInterval(updateCountdown, 300000);
   }
 
   /* ── Лайтбокс ── */
@@ -134,19 +149,31 @@
   }
 
   /* ── Пасхалка: перевернуть мир ── */
-  var flipBtn = document.getElementById('flipBtn');
-  if (flipBtn) {
-    var flipTimer = null;
-    flipBtn.addEventListener('click', function () {
-      document.body.classList.add('flip');
-      clearTimeout(flipTimer);
-      flipTimer = setTimeout(function () {
+  try {
+    var flipBtn = document.getElementById('flipBtn');
+    if (flipBtn) {
+      var flipTimer = null;
+      var flipLabel = flipBtn.querySelector('.flip-label');
+      var flipBack = function () {
         document.body.classList.remove('flip');
-      }, 5200);
-    });
-  }
+        if (flipLabel) flipLabel.textContent = 'Перевернуть мир';
+      };
+      flipBtn.addEventListener('click', function () {
+        if (document.body.classList.contains('flip')) {
+          clearTimeout(flipTimer);
+          flipBack();
+          return;
+        }
+        document.body.classList.add('flip');
+        if (flipLabel) flipLabel.textContent = 'Вернуть как было…';
+        clearTimeout(flipTimer);
+        flipTimer = setTimeout(flipBack, 5200);
+      });
+    }
+  } catch (e) { console.error('flip:', e); }
 
   /* ── Аркада: Поймай Демогоргона ── */
+  try {
   var arena = document.getElementById('demoArena');
   if (arena) {
     var demoScoreEl = document.getElementById('demoScore');
@@ -159,9 +186,9 @@
     try { best = parseInt(localStorage.getItem('ksu-demo-best') || '0', 10) || 0; } catch (e) { best = 0; }
     demoBestEl.textContent = best;
     var DEMO_TYPES = [
-      { img: 'stickers/demo-blocky.png', pts: 1, w: 78 },
-      { img: 'stickers/piggy-blocky.png', pts: 3, w: 9 },
-      { img: 'stickers/cat-blocky.png', pts: -2, w: 13 }
+      { img: AS.asDemo || 'stickers/demo-blocky.png', pts: 1, w: 78 },
+      { img: AS.asPiggy || 'stickers/piggy-blocky.png', pts: 3, w: 9 },
+      { img: AS.asCatB || 'stickers/cat-blocky.png', pts: -2, w: 13 }
     ];
     function pickType() {
       var r = Math.random() * 100, acc = 0;
@@ -247,15 +274,17 @@
     document.getElementById('demoStart').addEventListener('click', demoStart);
     document.getElementById('demoAgain').addEventListener('click', demoStart);
   }
+  } catch (e) { console.error('game:', e); }
 
   /* ── Аркада: Кто ты из Хоукинса? ── */
+  try {
   var quizBox = document.getElementById('quizBox');
   if (quizBox) {
     var QUIZ_CHARS = {
-      odi: { name: 'Оди', icon: 'stickers/number.png', text: 'Тихая сила, которая двигает мир (и предметы тоже). Немного Изнанки — и много любви. Осторожно: твоё «нет» слышно на три вселенные.' },
-      dustin: { name: 'Дастин', icon: 'stickers/demogorgon.png', text: 'Ум, любопытство и безграничный оптимизм. Если мир перевернётся, ты первым посчитаешь скорость вращения — и найдёшь выход.' },
-      hopper: { name: 'Хоппер', icon: 'stickers/cat.png', text: 'Снаружи спокойствие, внутри «я всё вижу». Защищаешь своих так надёжно, что даже Демогоргон стучится вежливо.' },
-      steve: { name: 'Стив', icon: 'stickers/heart.png', text: 'Король доброты (и причёсок). Друзья — приоритет, забота — суперсила, а Боня тебя официально обожает.' }
+      odi: { name: 'Оди', icon: AS.asNum || 'stickers/number.png', text: 'Тихая сила, которая двигает мир (и предметы тоже). Немного Изнанки — и много любви. Осторожно: твоё «нет» слышно на три вселенные.' },
+      dustin: { name: 'Дастин', icon: AS.asDemo2 || 'stickers/demogorgon.png', text: 'Ум, любопытство и безграничный оптимизм. Если мир перевернётся, ты первым посчитаешь скорость вращения — и найдёшь выход.' },
+      hopper: { name: 'Хоппер', icon: AS.asCat2 || 'stickers/cat.png', text: 'Снаружи спокойствие, внутри «я всё вижу». Защищаешь своих так надёжно, что даже Демогоргон стучится вежливо.' },
+      steve: { name: 'Стив', icon: AS.asHeart || 'stickers/heart.png', text: 'Король доброты (и причёсок). Друзья — приоритет, забота — суперсила, а Боня тебя официально обожает.' }
     };
     var QUIZ_QS = [
       { q: 'Идеальный вечер пятницы — это:', a: [['Танцы до упаду', 'odi'], ['Кино с попкорном и Боней', 'steve'], ['Собрать всех друзей на подвиг', 'dustin'], ['Тишина, плед и «я никого не трогаю»', 'hopper']] },
@@ -298,4 +327,5 @@
     }
     quizReset();
   }
+  } catch (e) { console.error('quiz:', e); }
 })();
