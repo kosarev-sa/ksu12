@@ -249,6 +249,53 @@
     <img class="wishes-sticker reveal" src="stickers/cake.png" alt="торт с цифрой 12">
   </div>
 </section>
+
+<!-- ══════════════ АРКАДА ══════════════ -->
+<section class="section dark arcade-sec" id="arcade">
+  <div class="wrap">
+    <p class="vhs-label">игровой отдел семейной лаборатории</p>
+    <h2 class="sec-title glow-red">Хоукингская аркада</h2>
+    <p class="sec-note">Две игры, проверенные на родителях. Рекорды сохраняются — как и любовь.</p>
+
+    <div class="game-card reveal">
+      <div class="game-head">
+        <div class="game-cover">
+          <img src="stickers/demo-blocky.png" alt="блочный Демогоргон">
+          <img src="stickers/piggy-blocky.png" alt="блочная свинка">
+          <img src="stickers/cat-blocky.png" alt="блочный кот">
+        </div>
+        <div class="game-info">
+          <span class="plat-badge">ROBLOX-РЕЖИМ</span>
+          <h3>Поймай Демогоргона</h3>
+          <p class="game-meta">👍 100% • играют: вся семья • сложность: «мама рядом»</p>
+          <p class="game-rules">Демогоргон +1 • свинка +3 • кот −2 (он всё равно милый)</p>
+          <button class="play-btn" id="demoStart" type="button">▶ Играть</button>
+        </div>
+      </div>
+      <div class="hud">
+        <span class="hud-box">Счёт: <b id="demoScore">0</b></span>
+        <span class="hud-box">Время: <b id="demoTime">20</b></span>
+        <span class="hud-box">Рекорд: <b id="demoBest">0</b></span>
+      </div>
+      <div class="arena" id="demoArena">
+        <div class="cloud cl1" aria-hidden="true"></div>
+        <div class="cloud cl2" aria-hidden="true"></div>
+        <div class="ground" aria-hidden="true"></div>
+        <div class="game-over" id="demoOver" hidden>
+          <p id="demoOverText"></p>
+          <button class="play-btn" id="demoAgain" type="button">↻ Ещё раз</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-card quiz-card reveal">
+      <span class="plat-badge lilac">ЛАБОРАТОРИЯ-ВИКТОРИНА</span>
+      <h3 class="quiz-title">Кто ты из Хоукинса?</h3>
+      <p class="game-meta">5 вопросов • честный результат • коты не влияют</p>
+      <div id="quizBox"></div>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- ══════════════ ФИНАЛ ══════════════ -->

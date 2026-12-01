@@ -145,4 +145,157 @@
       }, 5200);
     });
   }
+
+  /* ── Аркада: Поймай Демогоргона ── */
+  var arena = document.getElementById('demoArena');
+  if (arena) {
+    var demoScoreEl = document.getElementById('demoScore');
+    var demoTimeEl = document.getElementById('demoTime');
+    var demoBestEl = document.getElementById('demoBest');
+    var demoOver = document.getElementById('demoOver');
+    var demoOverText = document.getElementById('demoOverText');
+    var running = false, score = 0, timeLeft = 20, spawnTimer = null, tickTimer = null;
+    var best = 0;
+    try { best = parseInt(localStorage.getItem('ksu-demo-best') || '0', 10) || 0; } catch (e) { best = 0; }
+    demoBestEl.textContent = best;
+    var DEMO_TYPES = [
+      { img: 'stickers/demo-blocky.png', pts: 1, w: 78 },
+      { img: 'stickers/piggy-blocky.png', pts: 3, w: 9 },
+      { img: 'stickers/cat-blocky.png', pts: -2, w: 13 }
+    ];
+    function pickType() {
+      var r = Math.random() * 100, acc = 0;
+      for (var i = 0; i < DEMO_TYPES.length; i++) {
+        acc += DEMO_TYPES[i].w;
+        if (r < acc) return DEMO_TYPES[i];
+      }
+      return DEMO_TYPES[0];
+    }
+    function popPoints(el, pts) {
+      var s = document.createElement('span');
+      s.className = 'pop' + (pts < 0 ? ' neg' : (pts > 1 ? ' bonus' : ''));
+      s.textContent = (pts > 0 ? '+' : '') + pts;
+      s.style.left = el.style.left;
+      s.style.top = el.style.top;
+      arena.appendChild(s);
+      setTimeout(function () { s.remove(); }, 800);
+    }
+    function spawn() {
+      if (!running) return;
+      var t = pickType();
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'ent';
+      el.setAttribute('aria-label', 'персонаж');
+      el.innerHTML = '<img src="' + t.img + '" alt="">';
+      el.style.left = (7 + Math.random() * 86) + '%';
+      el.style.top = (10 + Math.random() * 62) + '%';
+      var gone = false;
+      el.addEventListener('click', function () {
+        if (gone || !running) return;
+        gone = true;
+        score += t.pts;
+        demoScoreEl.textContent = score;
+        popPoints(el, t.pts);
+        el.classList.remove('show');
+        setTimeout(function () { el.remove(); }, 160);
+      });
+      arena.appendChild(el);
+      requestAnimationFrame(function () { el.classList.add('show'); });
+      setTimeout(function () {
+        if (gone) return;
+        gone = true;
+        el.classList.remove('show');
+        setTimeout(function () { el.remove(); }, 180);
+      }, 640 + Math.random() * 680);
+    }
+    function demoEnd() {
+      running = false;
+      clearInterval(spawnTimer);
+      clearInterval(tickTimer);
+      arena.querySelectorAll('.ent').forEach(function (e) { e.remove(); });
+      if (score > best) {
+        best = score;
+        try { localStorage.setItem('ksu-demo-best', String(best)); } catch (e) {}
+        demoBestEl.textContent = best;
+      }
+      var txt;
+      if (score >= 20) txt = 'Легенда Хоукинса! Демогоргоны требуют пересмотра контракта.';
+      else if (score >= 13) txt = 'Уровень Оди: телекинез официально работает.';
+      else if (score >= 6) txt = 'Хоппер бы одобрил. Почти.';
+      else txt = 'Сегодня Демогоргоны оказались быстрее. Коты в плюсе — они не пострадали.';
+      demoOverText.textContent = 'Игра окончена! Счёт: ' + score + '. ' + txt;
+      demoOver.hidden = false;
+    }
+    function demoStart() {
+      if (running) return;
+      running = true;
+      score = 0;
+      timeLeft = 20;
+      demoScoreEl.textContent = '0';
+      demoTimeEl.textContent = timeLeft;
+      demoOver.hidden = true;
+      arena.querySelectorAll('.ent').forEach(function (e) { e.remove(); });
+      spawnTimer = setInterval(spawn, 420);
+      tickTimer = setInterval(function () {
+        timeLeft--;
+        demoTimeEl.textContent = timeLeft;
+        if (timeLeft <= 0) demoEnd();
+      }, 1000);
+      spawn();
+    }
+    document.getElementById('demoStart').addEventListener('click', demoStart);
+    document.getElementById('demoAgain').addEventListener('click', demoStart);
+  }
+
+  /* ── Аркада: Кто ты из Хоукинса? ── */
+  var quizBox = document.getElementById('quizBox');
+  if (quizBox) {
+    var QUIZ_CHARS = {
+      odi: { name: 'Оди', icon: 'stickers/number.png', text: 'Тихая сила, которая двигает мир (и предметы тоже). Немного Изнанки — и много любви. Осторожно: твоё «нет» слышно на три вселенные.' },
+      dustin: { name: 'Дастин', icon: 'stickers/demogorgon.png', text: 'Ум, любопытство и безграничный оптимизм. Если мир перевернётся, ты первым посчитаешь скорость вращения — и найдёшь выход.' },
+      hopper: { name: 'Хоппер', icon: 'stickers/cat.png', text: 'Снаружи спокойствие, внутри «я всё вижу». Защищаешь своих так надёжно, что даже Демогоргон стучится вежливо.' },
+      steve: { name: 'Стив', icon: 'stickers/heart.png', text: 'Король доброты (и причёсок). Друзья — приоритет, забота — суперсила, а коты тебя официально обожают.' }
+    };
+    var QUIZ_QS = [
+      { q: 'Идеальный вечер пятницы — это:', a: [['Танцы до упаду', 'odi'], ['Кино с попкорном и котом', 'steve'], ['Собрать всех друзей на подвиг', 'dustin'], ['Тишина, плед и «я никого не трогаю»', 'hopper']] },
+      { q: 'В доме раздался странный звук. Твои действия:', a: [['Иду смотреть первой — я смелая', 'odi'], ['Проверяю: кот или свинка?', 'steve'], ['Составляю карту и план операции', 'dustin'], ['«Это ты. Точно ты.»', 'hopper']] },
+      { q: 'Твоя суперсила:', a: [['Телекинез (почти освоен)', 'odi'], ['Укрощать животных взглядом', 'steve'], ['Знать всё обо всём', 'dustin'], ['Выживать на футболе рядом с папой', 'hopper']] },
+      { q: 'Морская свинка смотрит на морковку. Это значит:', a: [['«Поделись. Немедленно»', 'hopper'], ['«Я всё оценила. Продолжай»', 'steve'], ['Мой научный объект изучает реакцию', 'dustin'], ['Она просит добавки, ясное дело', 'odi']] },
+      { q: 'Лабубу для тебя — это:', a: [['Не коллекция, а семья', 'odi'], ['Интересный феномен для изучения', 'dustin'], ['Каждой — по охранному сертификату', 'hopper'], ['Источник идеальных луков', 'steve']] }
+    ];
+    var quizI = 0;
+    var quizTally = null;
+    function quizReset() {
+      quizI = 0;
+      quizTally = { odi: 0, dustin: 0, hopper: 0, steve: 0 };
+      quizRender();
+    }
+    function quizRender() {
+      var item = QUIZ_QS[quizI];
+      var html = '<p class="quiz-step">Вопрос ' + (quizI + 1) + ' из ' + QUIZ_QS.length + '</p>';
+      html += '<p class="quiz-q">' + item.q + '</p>';
+      item.a.forEach(function (opt) {
+        html += '<button type="button" class="quiz-ans" data-c="' + opt[1] + '">' + opt[0] + '</button>';
+      });
+      quizBox.innerHTML = html;
+      quizBox.querySelectorAll('.quiz-ans').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          quizTally[btn.getAttribute('data-c')] += 1;
+          quizI += 1;
+          if (quizI < QUIZ_QS.length) quizRender(); else quizResult();
+        });
+      });
+    }
+    function quizResult() {
+      var winner = 'odi';
+      Object.keys(quizTally).forEach(function (k) {
+        if (quizTally[k] > quizTally[winner]) winner = k;
+      });
+      var c = QUIZ_CHARS[winner];
+      quizBox.innerHTML = '<div class="quiz-result"><img src="' + c.icon + '" alt=""><h4>Ты — ' + c.name + '!</h4><p>' + c.text + '</p><button type="button" class="play-btn small" id="quizAgain">↻ Пройти ещё раз</button></div>';
+      document.getElementById('quizAgain').addEventListener('click', quizReset);
+    }
+    quizReset();
+  }
 })();
