@@ -243,6 +243,7 @@ img { max-width: 100%; }
 }
 .polaroid:hover { transform: rotate(0deg) scale(1.035); box-shadow: 0 24px 44px rgba(60, 20, 80, .36); z-index: 3; position: relative; }
 .ph-btn { border: 0; padding: 0; background: none; cursor: zoom-in; display: block; width: 100%; }
+.polaroid .ph-btn + .ph-btn { margin-top: 8px; }
 .polaroid img { display: block; width: 100%; height: auto; border-radius: 3px; }
 .polaroid figcaption {
   font-family: 'Caveat', cursive; font-weight: 500;

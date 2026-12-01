@@ -110,8 +110,8 @@
     var items = [];
     document.querySelectorAll('.ph-btn').forEach(function (btn) {
       var fig = btn.closest('.polaroid');
-      var cap = fig ? fig.querySelector('figcaption') : null;
-      items.push({ src: btn.getAttribute('data-full'), cap: cap ? cap.textContent : '' });
+      var capEl = fig ? fig.querySelector('figcaption') : null;
+      items.push({ src: btn.getAttribute('data-full'), cap: btn.getAttribute('data-cap') || (capEl ? capEl.textContent : '') });
       btn.addEventListener('click', function () { open(items.indexOf(itemOf(btn))); });
     });
     function itemOf(btn) {
