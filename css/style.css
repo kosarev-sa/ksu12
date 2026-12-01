@@ -374,6 +374,7 @@ body.flip .hero-sticker { animation-play-state: paused; }
   animation: floaty 6s ease-in-out infinite; --r: 4deg;
 }
 .finale-sign { font-size: 13px; color: rgba(255, 255, 255, .55); letter-spacing: .14em; margin: 22px 0 0; }
+.finale-year { margin: 20px 0 0; font-size: 13px; letter-spacing: .25em; color: rgba(255, 255, 255, .4); }
 
 /* ─────────── Лайтбокс ─────────── */
 .lightbox {
