@@ -133,6 +133,7 @@ img { max-width: 100%; }
   font-size: clamp(30px, 5.6vw, 54px);
   text-align: center; margin: 0 0 12px;
 }
+.sec-title .s { display: inline-block; white-space: nowrap; }
 .dark-text { color: var(--ink); }
 .glow-red {
   color: #fff;
@@ -445,6 +446,7 @@ body.flip .hero-sticker { animation-play-state: paused; }
   .st-heart { width: 58px; }
 }
 @media (max-width: 540px) {
+  .sec-title .s { display: inline; white-space: normal; }
   .ph-grid { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 20px 14px; }
   .polaroid figcaption { font-size: 16.5px; }
   .cards { grid-template-columns: 1fr; }
