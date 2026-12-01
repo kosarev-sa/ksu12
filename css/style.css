@@ -42,14 +42,14 @@ img { max-width: 100%; }
 /* ─────────── HERO ─────────── */
 .hero {
   position: relative; height: 100svh; min-height: 600px;
-  display: flex; align-items: center; justify-content: center; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center;
   padding: 64px 20px 36px; overflow: hidden;
   background:
     radial-gradient(1100px 560px at 50% -8%, #2a1046 0%, rgba(42, 16, 70, 0) 62%),
     radial-gradient(700px 400px at 85% 90%, rgba(124, 63, 192, .25), transparent 70%),
     linear-gradient(180deg, #0d0616 0%, #150a26 55%, #1c0d30 100%);
 }
-.hero-inner { position: relative; z-index: 2; max-width: 920px; }
+.hero-inner { position: relative; z-index: 2; max-width: 920px; width: 100%; margin: auto 0; }
 .hero-top {
   font-family: 'Caveat', cursive; font-weight: 500;
   color: var(--pink); font-size: clamp(19px, 2.8vw, 28px);
@@ -622,7 +622,7 @@ h1.neon { perspective: 900px; }
 .hero-wall { margin: 18px auto 2px; max-width: 640px; }
 .hero-wall span { width: 27px; height: 33px; font-size: 12.5px; margin-top: 12px; }
 .hero-wall span::before { width: 8px; height: 8px; top: -10px; }
-.top-block { margin-bottom: 16px; }
+.top-block { margin-bottom: 4px; }
 .top-likee { margin-bottom: 0; padding: 12px 26px; font-size: clamp(15px, 2.2vw, 20px); }
 .top-bday {
   font-family: 'Yeseva One', serif; font-weight: 400;
