@@ -8,6 +8,14 @@
     if (el) AS[id] = el.src;
   });
 
+  /* ── Иконка вкладки (надёжно работает и во фрагменте-превью) ── */
+  if (!document.querySelector('head link[rel="icon"]')) {
+    var fav = document.createElement('link');
+    fav.rel = 'icon';
+    fav.href = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cpath%20d='M50%2088%20C20%2062%206%2044%206%2028%20A22%2022%200%200%201%2050%2020%20A22%2022%200%200%201%2094%2028%20C94%2044%2080%2062%2050%2088%20Z'%20fill='%23ff5fa8'/%3E%3C/svg%3E";
+    document.head.appendChild(fav);
+  }
+
   /* ── Пасхалка: буквы имени КСЮША → KSU12 ── */
   document.querySelectorAll('.ltr').forEach(function (l) {
     l.addEventListener('click', function () { l.classList.toggle('on'); });
