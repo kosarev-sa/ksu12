@@ -41,9 +41,9 @@ img { max-width: 100%; }
 
 /* ─────────── HERO ─────────── */
 .hero {
-  position: relative; min-height: 100svh;
+  position: relative; height: 100svh; min-height: 600px;
   display: flex; align-items: center; justify-content: center; text-align: center;
-  padding: 100px 20px 70px; overflow: hidden;
+  padding: 64px 20px 36px; overflow: hidden;
   background:
     radial-gradient(1100px 560px at 50% -8%, #2a1046 0%, rgba(42, 16, 70, 0) 62%),
     radial-gradient(700px 400px at 85% 90%, rgba(124, 63, 192, .25), transparent 70%),
@@ -58,7 +58,7 @@ img { max-width: 100%; }
 .neon {
   font-family: 'Yeseva One', serif; font-weight: 400;
   color: #fff; margin: .04em 0;
-  font-size: clamp(58px, 15vw, 185px); line-height: .98; letter-spacing: .045em;
+  font-size: clamp(48px, 11.5vw, 158px); line-height: .98; letter-spacing: .045em;
   text-shadow:
     0 0 6px rgba(255, 31, 61, .95),
     0 0 20px rgba(255, 31, 61, .75),
@@ -72,23 +72,23 @@ img { max-width: 100%; }
   19%, 21.8%, 62%, 63% { opacity: .5; }
   20% { opacity: .85; }
 }
-.hero-sub { color: #f3e6ff; font-size: clamp(15px, 2.1vw, 20px); line-height: 1.55; opacity: .94; margin: 14px auto 0; max-width: 640px; }
-.hero-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 24px 0 4px; }
+.hero-sub { color: #f3e6ff; font-size: clamp(15px, 2.1vw, 20px); line-height: 1.55; opacity: .94; margin: 10px auto 0; max-width: 640px; }
+.hero-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 16px 0 2px; }
 .badge {
   border: 1px solid rgba(255, 143, 192, .55); color: #ffd6e8;
   padding: 7px 16px; border-radius: 999px; font-size: 12.5px;
   letter-spacing: .14em; text-transform: uppercase;
   background: rgba(255, 95, 168, .08); white-space: nowrap;
 }
-.countdown { margin-top: 18px; color: #d9c7ff; font-size: 15px; }
+.countdown { margin-top: 12px; color: #d9c7ff; font-size: 15px; }
 .countdown b {
-  display: block; margin-top: 6px;
+  display: block; margin-top: 5px;
   font-family: 'Yeseva One', serif; font-weight: 400;
-  font-size: clamp(24px, 4.5vw, 42px); color: var(--pink);
+  font-size: clamp(20px, 3.6vw, 34px); color: var(--pink);
   text-shadow: 0 0 16px rgba(255, 95, 168, .55);
 }
 .scroll-hint {
-  display: inline-block; margin-top: 36px; color: var(--lilac);
+  display: inline-block; margin-top: 20px; color: var(--lilac);
   text-decoration: none; font-size: 13px; letter-spacing: .2em;
   text-transform: uppercase; animation: bob 2.3s infinite;
 }
@@ -376,6 +376,25 @@ body.flip .hero-sticker { animation-play-state: paused; }
 .finale-sign { font-size: 13px; color: rgba(255, 255, 255, .55); letter-spacing: .14em; margin: 22px 0 0; }
 .finale-year { margin: 20px 0 0; font-size: 13px; letter-spacing: .25em; color: rgba(255, 255, 255, .4); }
 
+/* Первый экран: гарантированно умещается целиком */
+@media (max-height: 780px) {
+  .hero { padding: 54px 16px 24px; min-height: 540px; }
+  .hero-wall { display: none; }
+  .top-block { margin-bottom: 10px; }
+  .top-likee { padding: 10px 20px; font-size: 14px; }
+  .top-bday { font-size: 17px; margin-top: 10px; }
+  .neon { font-size: clamp(42px, 9.5vw, 116px); }
+  .hero-top { font-size: 18px; }
+  .hero-sub { font-size: 14.5px; margin-top: 8px; }
+  .countdown { margin-top: 10px; }
+  .countdown b { font-size: 21px; }
+  .scroll-hint { margin-top: 14px; }
+}
+@media (max-height: 600px) {
+  .hero-sticker { display: none; }
+  .hero-badges { margin: 10px 0 2px; }
+}
+
 /* ─────────── Лайтбокс ─────────── */
 .lightbox {
   position: fixed; inset: 0; z-index: 100;
@@ -411,7 +430,7 @@ body.flip .hero-sticker { animation-play-state: paused; }
 
 /* ─────────── Мобильные ─────────── */
 @media (max-width: 760px) {
-  .hero { padding: 84px 16px 60px; }
+  .hero { padding: 54px 16px 28px; }
   .st-labubu { top: 10%; right: 2%; }
   .st-heart { top: 9%; left: 2%; }
   .st-piggy { left: 1%; bottom: 6%; }
@@ -600,15 +619,15 @@ h1.neon { perspective: 900px; }
 }
 .ltr.on .f { transform: rotateY(180deg); }
 .ltr.on .b { transform: rotateY(360deg); }
-.hero-wall { margin: 30px auto 6px; max-width: 640px; }
+.hero-wall { margin: 18px auto 2px; max-width: 640px; }
 .hero-wall span { width: 27px; height: 33px; font-size: 12.5px; margin-top: 12px; }
 .hero-wall span::before { width: 8px; height: 8px; top: -10px; }
-.top-block { margin-bottom: 28px; }
+.top-block { margin-bottom: 16px; }
 .top-likee { margin-bottom: 0; padding: 12px 26px; font-size: clamp(15px, 2.2vw, 20px); }
 .top-bday {
   font-family: 'Yeseva One', serif; font-weight: 400;
-  font-size: clamp(20px, 3.4vw, 36px); letter-spacing: .05em;
-  color: #ffd6e8; margin: 16px 0 0;
+  font-size: clamp(18px, 3vw, 32px); letter-spacing: .05em;
+  color: #ffd6e8; margin: 12px 0 0;
   text-shadow: 0 0 10px rgba(255, 143, 192, .9), 0 0 30px rgba(255, 95, 168, .55), 0 0 70px rgba(255, 95, 168, .35);
   animation: bdayPulse 2.6s infinite;
 }
