@@ -29,21 +29,21 @@ ksyusha-site/
 
 ## Публикация на GitHub Pages (бесплатно)
 
-1. Создайте на github.com **публичный** репозиторий, например `ksyusha-12`.
+1. Создайте на github.com **публичный** репозиторий, например `ksu12`.
 2. В Git Bash:
 
 ```bash
 cd /c/Users/super/Desktop/Проекты/Ksu12/ksyusha-site
 git init
 git add .
-git commit -m "Ksyusha 12 — birthday site"
+git commit -m "Ksu12 — birthday site"
 git branch -M main
-git remote add origin https://github.com/kosarev-sa/ksyusha-12.git
+git remote add origin https://github.com/kosarev-sa/ksu12.git
 git push -u origin main
 ```
 
 3. На GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main / (root) → Save**.
-4. Через 1–2 минуты сайт будет доступен: `https://kosarev-sa.github.io/ksyusha-12/`
+4. Через 1–2 минуты сайт будет доступен: `https://kosarev-sa.github.io/ksu12/`
 
 ### Лимиты GitHub Pages (с запасом)
 

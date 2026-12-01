@@ -17,7 +17,8 @@
   var garland = document.getElementById('garland');
   if (garland) {
     var colors = ['#ff5fa8', '#b07ce0', '#ff1f3d', '#7de8f5', '#ffd166'];
-    for (var i = 0; i < 26; i++) {
+    var bulbCount = (window.innerWidth < 600) ? 14 : 26;
+    for (var i = 0; i < bulbCount; i++) {
       var b = document.createElement('i');
       b.className = 'bulb';
       var c = colors[i % colors.length];
