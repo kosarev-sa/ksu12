@@ -16,9 +16,15 @@
     document.head.appendChild(fav);
   }
 
-  /* ── Пасхалка: буквы имени КСЮША → KSU12 ── */
+  /* ── Пасхалка № 1: буквы имени КСЮША → KSU12 ── */
   document.querySelectorAll('.ltr').forEach(function (l) {
-    l.addEventListener('click', function () { l.classList.toggle('on'); });
+    l.addEventListener('click', function () {
+      l.classList.toggle('on');
+      if (window.__eggFound && document.querySelectorAll('.ltr').length > 0 &&
+          document.querySelectorAll('.ltr.on').length === document.querySelectorAll('.ltr').length) {
+        window.__eggFound('ksu12', 'Пасхалка № 1: КСЮША → KSU12! Все буквы встали на место.');
+      }
+    });
   });
 
   /* ── Гирлянда ── */
@@ -43,7 +49,7 @@
     for (var i = 0; i < n; i++) {
       var s = document.createElement('i');
       s.className = 'spore';
-      var size = 3 + Math.random() * 3.5;
+      var size = box.classList.contains('ash') ? 3.5 + Math.random() * 4.5 : 3 + Math.random() * 3.5;
       s.style.width = size + 'px';
       s.style.height = size + 'px';
       s.style.left = Math.random() * 100 + '%';
@@ -195,9 +201,9 @@
     try { best = parseInt(localStorage.getItem('ksu-demo-best') || '0', 10) || 0; } catch (e) { best = 0; }
     demoBestEl.textContent = best;
     var DEMO_TYPES = [
-      { img: AS.asDemo || 'stickers/demo-blocky.png', pts: 1, w: 78 },
-      { img: AS.asPiggy || 'stickers/piggy-blocky.png', pts: 3, w: 9 },
-      { img: AS.asCatB || 'stickers/cat-blocky.png', pts: -2, w: 13 }
+      { img: AS.asPiggy || 'stickers/piggy-blocky.png', pts: 3, w: 78 },
+      { img: AS.asDemo || 'stickers/demo-blocky.png', pts: -2, w: 9 },
+      { img: AS.asCatB || 'stickers/cat-blocky.png', pts: 1, w: 13 }
     ];
     function pickType() {
       var r = Math.random() * 100, acc = 0;
@@ -337,4 +343,172 @@
     quizReset();
   }
   } catch (e) { console.error('quiz:', e); }
+
+  /* ── Пасхалки: счётчик «Из 12 записок пасхалок найдено» ── */
+  try {
+    var eggCountEl = document.getElementById('eggCount');
+    var eggBox = document.getElementById('eggCounter');
+    var eggFoundList = [];
+    try {
+      var saved = JSON.parse(localStorage.getItem('ksu-eggs') || '[]');
+      if (Object.prototype.toString.call(saved) === '[object Array]') eggFoundList = saved;
+    } catch (e) {}
+    var eggToast = null, eggToastTimer = null;
+    function showToast(msg) {
+      if (!eggToast) {
+        eggToast = document.createElement('div');
+        eggToast.className = 'egg-toast';
+        document.body.appendChild(eggToast);
+      }
+      eggToast.textContent = msg;
+      eggToast.classList.add('show');
+      clearTimeout(eggToastTimer);
+      eggToastTimer = setTimeout(function () { eggToast.classList.remove('show'); }, 5600);
+    }
+    function bumpCounter() {
+      if (!eggBox) return;
+      eggBox.classList.remove('bump');
+      void eggBox.offsetWidth;
+      eggBox.classList.add('bump');
+    }
+    function markFound(id, msg) {
+      var first = eggFoundList.indexOf(id) === -1;
+      if (first) {
+        eggFoundList.push(id);
+        try { localStorage.setItem('ksu-eggs', JSON.stringify(eggFoundList)); } catch (e) {}
+        if (eggCountEl) eggCountEl.textContent = String(eggFoundList.length);
+        bumpCounter();
+      }
+      if (msg) showToast(msg);
+      if (first && eggFoundList.length === 12) allFoundShow();
+    }
+    window.__eggFound = markFound;
+    if (eggCountEl) eggCountEl.textContent = String(eggFoundList.length);
+
+    /* Кнопка обнуления — появляется, когда найдены все 12 */
+    var eggResetBtn = document.getElementById('eggReset');
+    if (eggResetBtn) {
+      if (eggFoundList.length === 12) eggResetBtn.hidden = false;
+      eggResetBtn.addEventListener('click', function () {
+        eggFoundList = [];
+        try { localStorage.removeItem('ksu-eggs'); } catch (e) {}
+        if (eggCountEl) eggCountEl.textContent = '0';
+        eggResetBtn.hidden = true;
+        showToast('Счётчик обнулён — собери все 12 заново!');
+      });
+    }
+
+    function confetti(n) {
+      var colors = ['#ff5fa8', '#b07ce0', '#ff1f3d', '#7de8f5', '#ffd166', '#ffffff'];
+      var m = n || 28;
+      for (var i = 0; i < m; i++) {
+        var c = document.createElement('i');
+        c.className = 'confetti';
+        c.style.left = (Math.random() * 100) + 'vw';
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+        c.style.animationDelay = (Math.random() * .4) + 's';
+        document.body.appendChild(c);
+        (function (el) { setTimeout(function () { el.remove(); }, 4800); })(c);
+      }
+    }
+    function heartsUp(x, y) {
+      for (var i = 0; i < 12; i++) {
+        var h = document.createElement('span');
+        h.className = 'mini-heart';
+        h.textContent = '♥';
+        h.style.left = Math.round(x + (Math.random() * 140 - 70)) + 'px';
+        h.style.top = Math.round(y - 10) + 'px';
+        h.style.setProperty('--hr', (Math.random() * 60 - 30).toFixed(0) + 'deg');
+        h.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+        document.body.appendChild(h);
+        (function (el) { setTimeout(function () { el.remove(); }, 3400); })(h);
+      }
+    }
+    function onEgg(sel, fn) {
+      var el = document.querySelector(sel);
+      if (el) el.addEventListener('click', fn);
+    }
+
+    onEgg('.rec', function () {
+      markFound('rec', 'Кассету склеили из двух: конец первой половины — 11-летие, начало второй — твоё 12-летие.');
+    });
+    onEgg('.timecode', function () {
+      markFound('timecode', '00:12 — момент, когда весь зал аплодировал стоя.');
+    });
+    onEgg('#dossier .card:nth-child(2) img', function () {
+      markFound('pelmeni', 'Пельмень: «Морковка — не еда, а валюта». NDA продолжает действовать.');
+    });
+    onEgg('#dossier .card:last-child .stamp', function () {
+      markFound('stamp', 'Штамп подслушал: доступ — 11 декабря, 00:01. Не раньше!');
+    });
+    (function () {
+      var bonyaFig = document.querySelector('#upsidedown .ud-photos .polaroid:nth-child(2)');
+      if (bonyaFig) bonyaFig.addEventListener('click', function (ev) {
+        if (ev.target.closest && ev.target.closest('.ph-btn')) return;
+        markFound('bonya', 'Боня: «Мяу. Изнанка — моя комната, съёмка согласована».');
+      });
+    })();
+    onEgg('#cd-value', function () {
+      markFound('countdown', 'Дни — не главное. Главное — настроение и торт.');
+    });
+    onEgg('.wishes-sticker', function () {
+      confetti(30);
+      markFound('cake', 'Торт дал залп конфетти. С днём рождения!');
+    });
+    onEgg('.finale-heart', function (ev) {
+      heartsUp(ev.clientX || window.innerWidth / 2, ev.clientY || window.innerHeight / 2);
+      markFound('heart12', '12 сердечек — за 12 лет. По одному за каждый.');
+    });
+    onEgg('.vhs-sticker', function () {
+      markFound('011', '011: «Одиннадцать, ты дома?» — «Дома. И уже жду торт».');
+    });
+    onEgg('.ud-mirror', function () {
+      document.body.classList.add('mirror-fix');
+      setTimeout(function () { document.body.classList.remove('mirror-fix'); }, 2000);
+      markFound('mirror', 'Ага! На две секунды Изнанка читается правильно.');
+    });
+
+    /* Пасхалка № 2: секретное слово — набери КСЮ (или KSU) */
+    var SPELL_RU = ['к', 'с', 'ю'];
+    var SPELL_EN = ['k', 's', 'u'];
+    var sIdxR = 0, sIdxE = 0;
+    document.addEventListener('keydown', function (e) {
+      var k = e.key.length === 1 ? e.key.toLowerCase() : '';
+      if (!k) return;
+      sIdxR = (k === SPELL_RU[sIdxR]) ? sIdxR + 1 : (k === SPELL_RU[0] ? 1 : 0);
+      sIdxE = (k === SPELL_EN[sIdxE]) ? sIdxE + 1 : (k === SPELL_EN[0] ? 1 : 0);
+      if (sIdxR === SPELL_RU.length || sIdxE === SPELL_EN.length) {
+        sIdxR = 0;
+        sIdxE = 0;
+        document.body.classList.add('konami');
+        setTimeout(function () { document.body.classList.remove('konami'); }, 6000);
+        markFound('konami', 'Секретное слово сработало: гирлянда пошла в разнос!');
+      }
+    });
+
+    /* Пасхалка № 2 на телефоне: три тапа по лампочкам гирлянды */
+    var bulbTaps = [];
+    document.querySelectorAll('.bulb').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var now = Date.now();
+        bulbTaps.push(now);
+        bulbTaps = bulbTaps.filter(function (t) { return now - t < 2500; });
+        if (bulbTaps.length >= 3) {
+          bulbTaps = [];
+          document.body.classList.add('konami');
+          setTimeout(function () { document.body.classList.remove('konami'); }, 6000);
+          markFound('konami', 'Три тапа по гирлянде — секрет принят: гирлянда пошла в разнос!');
+        }
+      });
+    });
+
+    /* Финал: все 12 пасхалок найдены — сайт мигает с резкими полосами 5 секунд */
+    function allFoundShow() {
+      document.body.classList.add('all-found');
+      showToast('Все 12 пасхалок найдены! С ДНЁМ РОЖДЕНИЯ, КСЮША!');
+      if (eggResetBtn) eggResetBtn.hidden = false;
+      setTimeout(function () { document.body.classList.remove('all-found'); }, 5000);
+    }
+  } catch (e) { console.error('eggs:', e); }
 })();

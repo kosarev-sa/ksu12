@@ -329,7 +329,7 @@ img { max-width: 100%; }
 
 body.flip .polaroid {
   transform: rotate(calc(var(--rot, 0deg) + 180deg));
-  transition: transform 1.5s cubic-bezier(.55, -.25, .35, 1.2);
+  transition: transform 1.2s cubic-bezier(.65, .05, .35, 1);
 }
 body.flip .bulb { filter: hue-rotate(130deg) saturate(1.7); }
 body.flip .hero-sticker { animation-play-state: paused; }
@@ -647,7 +647,218 @@ h1.neon { perspective: 900px; }
 @keyframes bdayPulse { 50% { opacity: .72; } }
 .ud-photos { display: flex; gap: 34px; justify-content: center; flex-wrap: wrap; margin: 0 0 44px; }
 .ud-photos .polaroid { max-width: 250px; }
-body.flip .ud-mirror { transform: scaleX(-1) rotate(180deg); }
+body.flip .ud-mirror { transform: scaleX(-1) scaleY(-1); }
 
 /* Фикс: author display:flex перебивает атрибут hidden */
 .game-over[hidden] { display: none; }
+
+/* ─────────── Снег / пепел: чередование экранов ─────────── */
+.spores.snow .spore {
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 0 8px rgba(190, 225, 255, .95), 0 0 2px rgba(255, 255, 255, .9);
+  animation-name: snowfall;
+}
+.spores.ash .spore {
+  background: rgba(208, 198, 206, .6);
+  box-shadow: 0 0 7px rgba(255, 130, 70, .4);
+  animation-name: ashfall;
+}
+.chronicle-sec .spores.snow .spore,
+.wishes-sec .spores.snow .spore,
+.letter-sec .spores.snow .spore {
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 1px 5px rgba(90, 40, 110, .45);
+}
+.chronicle-sec .spores.ash .spore,
+.wishes-sec .spores.ash .spore,
+.letter-sec .spores.ash .spore {
+  background: rgba(112, 96, 112, .38);
+  box-shadow: none;
+}
+@keyframes snowfall {
+  0% { transform: translate(0, -6vh); opacity: 0; }
+  8% { opacity: .9; }
+  30% { transform: translate(26px, 34vh); }
+  55% { transform: translate(-12px, 62vh); }
+  80% { transform: translate(18px, 88vh); opacity: .5; }
+  100% { transform: translate(4px, 108vh); opacity: 0; }
+}
+@keyframes ashfall {
+  0% { transform: translate(0, -6vh); opacity: 0; }
+  10% { opacity: .8; }
+  90% { opacity: .35; }
+  100% { transform: translate(12px, 108vh); opacity: 0; }
+}
+
+/* ─────────── Экран «Когда-то очень давно...» ─────────── */
+.longago-sec {
+  background:
+    radial-gradient(900px 480px at 50% 100%, rgba(124, 63, 192, .18), transparent 70%),
+    radial-gradient(1200px 620px at 50% -10%, #1a0b2e 0%, transparent 65%),
+    linear-gradient(180deg, #08030f, #180a24);
+  color: #efe6ff; text-align: center;
+}
+.longago-text {
+  font-family: 'Caveat', cursive; font-weight: 500;
+  font-size: clamp(30px, 5.6vw, 58px); color: #ffd6e8;
+  margin: 0 auto 44px; line-height: 1.15;
+  text-shadow: 0 0 26px rgba(255, 95, 168, .35);
+}
+
+/* ─────────── Письмо: сворачивание по галочке ─────────── */
+.letter-toggle {
+  position: absolute; opacity: 0; width: 1px; height: 1px;
+  pointer-events: none;
+}
+.letter-head { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.letter-head:hover { text-shadow: 0 0 22px rgba(255, 95, 168, .45); }
+.chk {
+  position: relative; display: inline-block;
+  width: .58em; height: .58em;
+  border: .045em solid var(--pink-deep); border-radius: .16em;
+  background: #fff; margin-left: .3em;
+  box-shadow: 0 2px 10px rgba(255, 95, 168, .28);
+  transition: background .25s ease;
+}
+.chk::after {
+  content: ''; position: absolute; left: .13em; top: .04em;
+  width: .2em; height: .34em;
+  border: solid #fff; border-width: 0 .06em .06em 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform .25s ease;
+}
+#letterToggle:checked ~ .sec-title .chk { background: var(--pink-deep); }
+#letterToggle:checked ~ .sec-title .chk::after { transform: rotate(45deg) scale(1); }
+#letterToggle:focus-visible ~ .sec-title .chk { outline: 3px solid var(--lilac); outline-offset: 3px; }
+.letter-body {
+  display: grid; grid-template-rows: 1fr; opacity: 1;
+  margin-top: -14px;
+  transition: grid-template-rows .85s cubic-bezier(.4, 0, .2, 1), opacity .5s ease;
+}
+.letter-clip { min-height: 0; overflow: hidden; padding-top: 14px; }
+#letterToggle:checked ~ .letter-body { grid-template-rows: 0fr; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .letter-body { transition: none; }
+}
+
+/* ─────────── Счётчик пасхалок, тосты, эффекты ─────────── */
+.egg-counter {
+  position: fixed; left: 14px; bottom: 14px; z-index: 65;
+  pointer-events: none;
+  font-size: 12.5px; letter-spacing: .04em; color: #ffd6e8;
+  background: rgba(12, 5, 24, .74);
+  border: 1px solid rgba(255, 143, 192, .4);
+  border-radius: 999px; padding: 8px 15px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  white-space: nowrap;
+}
+.egg-counter s { opacity: .6; }
+.egg-counter b { color: #fff; font-size: 14px; }
+.egg-counter.bump { animation: eggBump .6s ease; }
+@keyframes eggBump { 30% { transform: scale(1.14); } }
+@media (max-width: 540px) {
+  .egg-counter { left: 8px; bottom: 8px; font-size: 11px; padding: 6px 11px; }
+}
+.egg-reset {
+  position: fixed; left: 14px; bottom: 56px; z-index: 66;
+  font-size: 11.5px; letter-spacing: .04em; color: #ffd6e8;
+  background: rgba(12, 5, 24, .74);
+  border: 1px solid rgba(255, 143, 192, .45);
+  border-radius: 999px; padding: 5px 12px; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+  backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  font-family: 'Rubik', sans-serif;
+}
+.egg-reset:hover { background: rgba(255, 95, 168, .28); }
+@media (max-width: 540px) {
+  .egg-reset { left: 8px; bottom: 44px; font-size: 10.5px; padding: 4px 10px; }
+}
+
+.egg-toast {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px);
+  z-index: 90; pointer-events: none;
+  max-width: min(86vw, 480px);
+  background: rgba(12, 5, 24, .92); color: #ffd6e8;
+  border: 1px solid rgba(255, 95, 168, .55); border-radius: 14px;
+  padding: 12px 20px; font-size: 14px; line-height: 1.5; text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+  opacity: 0; transition: opacity .3s ease, transform .3s ease;
+}
+.egg-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.confetti {
+  position: fixed; top: -20px; z-index: 95; pointer-events: none;
+  width: 9px; height: 15px; border-radius: 3px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  to { transform: translateY(108vh) rotate(680deg); opacity: .1; }
+}
+.mini-heart {
+  position: fixed; z-index: 95; pointer-events: none;
+  color: var(--pink-deep); font-size: 22px;
+  text-shadow: 0 0 12px rgba(255, 95, 168, .8);
+  animation: heartUp ease-out forwards;
+}
+@keyframes heartUp {
+  to { transform: translateY(-58vh) rotate(var(--hr, 20deg)); opacity: 0; }
+}
+
+body.konami .bulb { animation: blink .55s infinite !important; }
+body.konami .garland::before {
+  background: linear-gradient(90deg, #ff1f3d, #ffd166, #7de8f5, #ff5fa8, #ff1f3d);
+}
+.ud-mirror { transition: transform 1s ease; cursor: pointer; }
+body.mirror-fix .ud-mirror { transform: none; }
+#upsidedown .ud-photos .polaroid:nth-child(2) { cursor: pointer; }
+
+/* ─────────── Лампочки гирлянды: тапабельны (пасхалка на телефоне) ─────────── */
+.garland .bulb { pointer-events: auto; cursor: pointer; }
+
+/* ─────────── Строки без переноса (на широких экранах) ─────────── */
+.one-line { white-space: nowrap; }
+.sec-note.wide, .season-caption.wide { max-width: 900px; }
+@media (max-width: 860px) {
+  .one-line { white-space: normal; }
+}
+
+/* ─────────── Финал: все 12 пасхалок найдены ─────────── */
+body.all-found header,
+body.all-found main,
+body.all-found footer { animation: siteBlink 5s steps(1) both; }
+body.all-found .bulb { animation: blink .22s steps(2) infinite !important; }
+body.all-found::after {
+  content: ''; position: fixed; inset: -60px; z-index: 99; pointer-events: none;
+  background: repeating-linear-gradient(0deg,
+    rgba(255, 31, 61, .22) 0 7px, rgba(0, 0, 0, .55) 7px 11px,
+    rgba(123, 232, 245, .12) 11px 14px, transparent 14px 36px);
+  animation: stripesFlicker .21s steps(2, end) infinite;
+}
+@keyframes stripesFlicker {
+  0% { opacity: .9; transform: translateY(0); }
+  25% { opacity: .25; transform: translateY(-18px); }
+  50% { opacity: .95; transform: translateY(11px); }
+  75% { opacity: .3; transform: translateY(-7px); }
+  100% { opacity: .9; transform: translateY(0); }
+}
+@keyframes siteBlink {
+  0%, 2.9% { filter: none; }
+  3%, 4.4% { filter: invert(.92) contrast(1.5); }
+  4.5%, 21.9% { filter: none; }
+  22%, 23.4% { filter: contrast(2.4) saturate(2.4) hue-rotate(12deg); }
+  23.5%, 46.9% { filter: none; }
+  47%, 48.4% { filter: invert(.92); }
+  48.5%, 69.9% { filter: none; }
+  70%, 71.4% { filter: hue-rotate(160deg) contrast(1.9); }
+  71.5%, 92.9% { filter: none; }
+  93%, 94.4% { filter: invert(.88); }
+  94.5%, 100% { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.all-found header,
+  body.all-found main,
+  body.all-found footer,
+  body.all-found .bulb { animation: none !important; }
+  body.all-found::after { animation: none; opacity: .5; }
+}
