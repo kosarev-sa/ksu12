@@ -112,7 +112,7 @@
         cdValue.textContent = days + ' ' + plural(days, ['день', 'дня', 'дней']);
       } else {
         cdLabel.textContent = 'Ксюше уже 12 —';
-        cdValue.textContent = '12-й сезон идёт';
+        cdValue.textContent = '13-й сезон идёт';
       }
     };
     updateCountdown();
